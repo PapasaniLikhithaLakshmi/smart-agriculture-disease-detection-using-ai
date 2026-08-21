@@ -1,0 +1,250 @@
+{% extends "base.html" %}
+
+{% block title %}AgriDoctor AI – Smart Agriculture Disease Detection Using AI{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-white py-5 position-relative overflow-hidden">
+    <div class="hero-backdrop"></div>
+    <div class="container py-lg-4 position-relative z-1">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7 text-center text-lg-start">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-white bg-opacity-20 backdrop-blur mb-3">
+                    <i class="fa-solid fa-seedling text-success-light"></i>
+                    <span class="small fw-semibold">Next-Gen Crop Protection</span>
+                </div>
+                <h1 class="display-4 fw-extrabold tracking-tight mb-3">
+                    Detect Crop Diseases <br><span class="text-gradient-agro">with Deep Learning AI</span>
+                </h1>
+                <p class="lead text-white-90 mb-4 fw-normal">
+                    Upload a crop-leaf photo and get a quick AI-based health analysis. Protect your harvests with early visual symptom detection, safe cultural guidance, and farm health tracking.
+                </p>
+                
+                <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start mb-4">
+                    <a href="{{ url_for('detect') }}" class="btn btn-emerald btn-lg px-4 py-3 text-white fw-bold rounded-pill shadow-lg d-inline-flex align-items-center gap-2 hover-scale">
+                        <i class="bi bi-camera-fill"></i> Analyze Leaf Now
+                    </a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light btn-lg px-4 py-3 fw-bold rounded-pill d-inline-flex align-items-center gap-2 hover-scale">
+                        <i class="bi bi-graph-up-arrow"></i> View Dashboard
+                    </a>
+                </div>
+
+                <div class="p-3 rounded-4 bg-white bg-opacity-15 backdrop-blur border border-white border-opacity-20 d-flex align-items-center gap-3 text-start">
+                    <div class="flex-shrink-0 bg-emerald p-3 rounded-circle text-white">
+                        <i class="bi bi-lightbulb-fill fs-5"></i>
+                    </div>
+                    <div class="small">
+                        <span class="fw-bold d-block text-white">Simple & Practical for Farmers:</span>
+                        <span class="text-white-75">Take a clear photo of a crop leaf, upload it, and let our AI model analyze visible patterns in seconds.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5 text-center">
+                <div class="hero-card-preview p-4 rounded-4 bg-white shadow-xl text-dark text-start border-0 position-relative">
+                    <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-2">
+                        <span class="badge bg-success-subtle text-success fw-bold px-3 py-2 rounded-pill">
+                            <i class="bi bi-patch-check-fill me-1"></i> Live AI Pipeline
+                        </span>
+                        <span class="text-muted small"><i class="bi bi-cpu me-1"></i> CNN Active</span>
+                    </div>
+                    
+                    <div class="hero-sample-img rounded-3 overflow-hidden mb-3 border position-relative">
+                        <div class="ratio ratio-16x9 bg-light d-flex align-items-center justify-content-center">
+                            <img src="{{ url_for('static', filename='uploads/sample_leaf.jpg') }}" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1592417817098-8f3d6eb22510?w=600&auto=format&fit=crop&q=80';" class="img-fluid object-fit-cover w-100 h-100" alt="Sample Crop Leaf">
+                        </div>
+                        <div class="hero-scan-overlay">
+                            <div class="scan-laser-line"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-light p-3 rounded-3 mb-3 border">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-bold text-agro-dark">Analyzed Crop:</span>
+                            <span class="badge bg-primary-subtle text-primary">Tomato</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-bold text-agro-dark">AI Prediction:</span>
+                            <span class="fw-semibold text-danger"><i class="bi bi-exclamation-circle me-1"></i> Possible Early Blight</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold text-agro-dark">Confidence:</span>
+                            <span class="badge bg-success">98.4% Match</span>
+                        </div>
+                    </div>
+
+                    <a href="{{ url_for('detect') }}" class="btn btn-agro-gradient w-100 py-2 text-white fw-semibold rounded-pill text-center d-block">
+                        <i class="bi bi-arrow-right-circle me-1"></i> Try with Your Photo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5 Key Features Grid -->
+<section class="py-5 bg-white">
+    <div class="container py-4">
+        <div class="text-center max-w-700 mx-auto mb-5">
+            <span class="text-emerald fw-bold text-uppercase tracking-wider small">Core Capabilities</span>
+            <h2 class="display-6 fw-bold text-agro-dark mt-1">Engineered for Smart Farming</h2>
+            <p class="text-muted">A comprehensive digital health monitoring suite built for students, field researchers, and growers.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Feature 1 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card h-100 p-4 rounded-4 border bg-light-subtle shadow-sm hover-elevate">
+                    <div class="feature-icon-box bg-emerald text-white mb-3 rounded-3 d-inline-flex p-3">
+                        <i class="bi bi-gpu-card fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold text-agro-dark">1. AI Image Detection</h5>
+                    <p class="text-muted small mb-0">
+                        Evaluates high-resolution leaf photographs through deep convolutional layers to pinpoint subtle fungal, bacterial, and structural stress patterns.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card h-100 p-4 rounded-4 border bg-light-subtle shadow-sm hover-elevate">
+                    <div class="feature-icon-box bg-emerald text-white mb-3 rounded-3 d-inline-flex p-3">
+                        <i class="bi bi-phone fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold text-agro-dark">2. Easy Farmer Interface</h5>
+                    <p class="text-muted small mb-0">
+                        Designed for simplicity. Just tap or drag an image directly from your smartphone or desktop without complicated technical jargon.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card h-100 p-4 rounded-4 border bg-light-subtle shadow-sm hover-elevate">
+                    <div class="feature-icon-box bg-emerald text-white mb-3 rounded-3 d-inline-flex p-3">
+                        <i class="bi bi-journal-medical fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold text-agro-dark">3. Disease Information</h5>
+                    <p class="text-muted small mb-0">
+                        Access an integrated knowledge base detailing visible symptoms, cultural management, and safe agronomic preventive measures.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="col-lg-6 col-md-6">
+                <div class="feature-card h-100 p-4 rounded-4 border bg-light-subtle shadow-sm hover-elevate">
+                    <div class="feature-icon-box bg-emerald text-white mb-3 rounded-3 d-inline-flex p-3">
+                        <i class="bi bi-clock-history fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold text-agro-dark">4. Scan History</h5>
+                    <p class="text-muted small mb-0">
+                        Maintains a searchable archive of all past field scans with images, predictions, and timestamps for tracking infection progression over time.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="col-lg-6 col-md-12">
+                <div class="feature-card h-100 p-4 rounded-4 border bg-light-subtle shadow-sm hover-elevate">
+                    <div class="feature-icon-box bg-emerald text-white mb-3 rounded-3 d-inline-flex p-3">
+                        <i class="bi bi-speedometer2 fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold text-agro-dark">5. Farm Health Dashboard</h5>
+                    <p class="text-muted small mb-0">
+                        Interactive visual charts illustrating healthy vs. diseased ratios, disease type breakdowns, and farm scouting activity trends.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section (5 Steps) -->
+<section class="py-5 bg-agro-lightest border-top border-bottom">
+    <div class="container py-4">
+        <div class="text-center max-w-700 mx-auto mb-5">
+            <span class="text-emerald fw-bold text-uppercase tracking-wider small">Workflow</span>
+            <h2 class="display-6 fw-bold text-agro-dark mt-1">How It Works in 5 Easy Steps</h2>
+            <p class="text-muted">From capturing a field leaf to actionable farm management guidance.</p>
+        </div>
+
+        <div class="row g-4 position-relative">
+            <!-- Step 1 -->
+            <div class="col-lg col-md-6">
+                <div class="step-card text-center p-4 rounded-4 bg-white shadow-sm h-100 border">
+                    <div class="step-number mb-3 mx-auto">1</div>
+                    <h6 class="fw-bold text-agro-dark mb-2">Upload Leaf Image</h6>
+                    <p class="text-muted small mb-0">Capture or select a clear close-up leaf photograph from mobile or desktop.</p>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="col-lg col-md-6">
+                <div class="step-card text-center p-4 rounded-4 bg-white shadow-sm h-100 border">
+                    <div class="step-number mb-3 mx-auto">2</div>
+                    <h6 class="fw-bold text-agro-dark mb-2">AI Analyzes Image</h6>
+                    <p class="text-muted small mb-0">The CNN preprocesses pixels and scans for disease visual patterns.</p>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="col-lg col-md-6">
+                <div class="step-card text-center p-4 rounded-4 bg-white shadow-sm h-100 border">
+                    <div class="step-number mb-3 mx-auto">3</div>
+                    <h6 class="fw-bold text-agro-dark mb-2">Disease Prediction</h6>
+                    <p class="text-muted small mb-0">Instant prediction with calculated confidence score and status badge.</p>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="col-lg col-md-6">
+                <div class="step-card text-center p-4 rounded-4 bg-white shadow-sm h-100 border">
+                    <div class="step-number mb-3 mx-auto">4</div>
+                    <h6 class="fw-bold text-agro-dark mb-2">Get Guidance</h6>
+                    <p class="text-muted small mb-0">Review visible symptoms, safe cultural steps, and field hygiene tips.</p>
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="col-lg col-md-6">
+                <div class="step-card text-center p-4 rounded-4 bg-white shadow-sm h-100 border">
+                    <div class="step-number mb-3 mx-auto">5</div>
+                    <h6 class="fw-bold text-agro-dark mb-2">Save Scan Result</h6>
+                    <p class="text-muted small mb-0">Automatic storage in farm database to track trends and statistics.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="{{ url_for('detect') }}" class="btn btn-emerald btn-lg px-5 py-3 text-white fw-bold rounded-pill shadow hover-scale">
+                <i class="bi bi-camera me-2"></i> Start Free Scan
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Safety & Agricultural Advisory Banner -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="p-4 p-lg-5 rounded-4 bg-agro-gradient text-white shadow-lg">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <i class="bi bi-shield-check fs-3 text-success-light"></i>
+                        <h4 class="fw-bold mb-0">Responsible AI in Agriculture</h4>
+                    </div>
+                    <p class="mb-0 text-white-90">
+                        AgriDoctor AI acts as an early decision-support aid. Our recommendations focus on field hygiene, pruning, crop rotation, and consulting certified local agriculture extension officers before applying treatments.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end text-center">
+                    <a href="{{ url_for('about') }}" class="btn btn-light text-agro-dark fw-bold px-4 py-2 rounded-pill shadow-sm">
+                        Learn About the AI Model
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

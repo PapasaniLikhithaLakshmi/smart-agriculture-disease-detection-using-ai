@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}AI Crop Disease Detection – AgriDoctor AI{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-lg-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+            
+            <!-- Header Card -->
+            <div class="text-center mb-4">
+                <span class="badge bg-emerald-subtle text-emerald px-3 py-2 rounded-pill fw-bold mb-2">
+                    <i class="bi bi-cpu-fill me-1"></i> AI Leaf Diagnostics
+                </span>
+                <h1 class="h2 fw-extrabold text-agro-dark">AI Crop Disease Detection</h1>
+                <p class="text-muted small mb-0">
+                    Upload a high-quality crop leaf image to receive immediate AI health analysis and actionable guidance.
+                </p>
+            </div>
+
+            <!-- Model Missing Warning (if applicable) -->
+            {% if not model_available %}
+            <div class="alert alert-warning border-warning shadow-sm rounded-4 p-4 mb-4" role="alert">
+                <div class="d-flex gap-3">
+                    <div class="fs-2 text-warning"><i class="bi bi-exclamation-triangle-fill"></i></div>
+                    <div>
+                        <h5 class="alert-heading fw-bold mb-1">AI Model Not Yet Trained</h5>
+                        <p class="small mb-2">
+                            The trained model weights were not found in <code>model/crop_disease_model.pt</code>.
+                        </p>
+                        <p class="small text-muted mb-0">
+                            <strong>To train the model:</strong> Run <code>python train_model.py</code> in your project terminal. Once trained, refresh this page.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Main Upload Form Card -->
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-agro text-white p-3 p-md-4">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-cloud-arrow-up-fill fs-4 text-success-light"></i>
+                            <span class="fw-bold fs-5">Upload Leaf Image</span>
+                        </div>
+                        <span class="badge bg-white bg-opacity-20 text-white rounded-pill small">
+                            JPG, JPEG, PNG (Max 10MB)
+                        </span>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-md-5 bg-white">
+                    <form id="detectionForm" enctype="multipart/form-data">
+                        
+                        <!-- 1. Crop Selection -->
+                        <div class="mb-4">
+                            <label for="cropSelect" class="form-label fw-bold text-agro-dark d-flex align-items-center justify-content-between">
+                                <span><i class="bi bi-tree me-1 text-emerald"></i> Select Crop:</span>
+                                <span class="badge bg-success-subtle text-success small fw-normal">Currently Trained: Tomato</span>
+                            </label>
+                            <select class="form-select form-select-lg border-2 rounded-3" id="cropSelect" name="crop" required>
+                                <option value="Tomato" selected>Tomato (Full CNN Detection Supported)</option>
+                                <option value="Potato">Potato (Supported Solanaceous Foliage)</option>
+                                <option value="Rice">Rice (Experimental / Scouting)</option>
+                                <option value="Maize">Maize / Corn (Experimental / Scouting)</option>
+                                <option value="Chilli">Chilli / Pepper (Experimental / Scouting)</option>
+                                <option value="Other">Other Crop</option>
+                            </select>
+                            <div class="form-text small text-muted">
+                                <i class="bi bi-info-circle me-1"></i> The AI model has been trained specifically on leaf patterns. Currently active classes: 
+                                <strong>{{ supported_classes|join(', ') }}</strong>.
+                            </div>
+                        </div>
+
+                        <!-- 2. Drag & Drop Upload Zone -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-agro-dark">
+                                <i class="bi bi-image me-1 text-emerald"></i> Crop Leaf Photo:
+                            </label>
+
+                            <div class="upload-dropzone p-4 text-center rounded-4 border-2 border-dashed position-relative" id="dropZone">
+                                <!-- Hidden standard file input -->
+                                <input type="file" id="fileInput" name="image" accept="image/png, image/jpeg, image/jpg, image/webp" class="position-absolute top-0 start-0 w-100 h-100 opacity-0 cursor-pointer" required>
+                                
+                                <!-- Placeholder content -->
+                                <div id="dropzonePrompt" class="py-3">
+                                    <div class="upload-icon-circle mx-auto mb-3 bg-agro-lightest text-emerald">
+                                        <i class="bi bi-camera-fill fs-2"></i>
+                                    </div>
+                                    <h5 class="fw-bold text-agro-dark mb-1">Drag and drop your leaf photo here</h5>
+                                    <p class="text-muted small mb-3">or browse from your files / capture with camera</p>
+                                    
+                                    <div class="d-flex flex-wrap gap-2 justify-content-center">
+                                        <button type="button" class="btn btn-outline-success btn-sm rounded-pill px-3" onclick="document.getElementById('fileInput').click()">
+                                            <i class="bi bi-folder2-open me-1"></i> Choose from Gallery
+                                        </button>
+                                        
+                                        <!-- Mobile Direct Camera Button -->
+                                        <button type="button" class="btn btn-emerald btn-sm text-white rounded-pill px-3" onclick="document.getElementById('cameraInput').click()">
+                                            <i class="bi bi-camera me-1"></i> Take Photo
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Hidden direct camera capture input for mobile devices -->
+                                <input type="file" id="cameraInput" accept="image/*" capture="environment" class="d-none">
+                            </div>
+                        </div>
+
+                        <!-- 3. Image Preview Area (Hidden by default until file is selected) -->
+                        <div id="previewContainer" class="d-none mb-4">
+                            <div class="p-3 bg-light rounded-4 border position-relative">
+                                <div class="row align-items-center g-3">
+                                    <div class="col-auto">
+                                        <div class="preview-thumbnail-wrapper rounded-3 overflow-hidden border">
+                                            <img id="imagePreview" src="#" alt="Leaf Preview" class="img-fluid object-fit-cover">
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <h6 class="fw-bold text-agro-dark mb-1 text-truncate" id="previewFileName">leaf_image.jpg</h6>
+                                        <p class="text-muted small mb-1" id="previewFileSize">0 KB</p>
+                                        <span class="badge bg-success-subtle text-success small" id="previewFileType">Ready for AI</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <button type="button" class="btn btn-outline-danger btn-sm rounded-circle p-2" id="removeImageBtn" title="Remove image">
+                                            <i class="bi bi-trash3-fill"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Client-side Quality Warning (Dynamic) -->
+                        <div id="qualityAlert" class="alert alert-warning rounded-3 small d-none mb-4" role="alert">
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i> <span id="qualityAlertMsg"></span>
+                        </div>
+
+                        <!-- 5. Submit Button -->
+                        <div class="d-grid">
+                            <button type="submit" id="analyzeBtn" class="btn btn-agro-gradient btn-lg py-3 text-white fw-bold rounded-pill shadow d-flex align-items-center justify-content-center gap-2" {% if not model_available %}disabled{% endif %}>
+                                <i class="bi bi-lightning-charge-fill"></i>
+                                <span>Analyze with AI</span>
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <!-- 6. Loading Animation Overlay (Triggered during prediction) -->
+                    <div id="loadingOverlay" class="d-none text-center py-5">
+                        <div class="spinner-grow text-success mb-3" style="width: 3.5rem; height: 3.5rem;" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <h5 class="fw-bold text-agro-dark mb-2">Analyzing Leaf Patterns...</h5>
+                        <p class="text-muted small mb-3">Preprocessing image pixels and running CNN model inference</p>
+                        
+                        <div class="progress rounded-pill max-w-400 mx-auto" style="height: 8px;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated bg-emerald" role="progressbar" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Guidance Footer -->
+                <div class="card-footer bg-light p-3 p-md-4 border-top">
+                    <div class="d-flex align-items-start gap-2 text-muted small">
+                        <i class="bi bi-lightbulb-fill text-warning fs-5 flex-shrink-0"></i>
+                        <div>
+                            <strong>Tips for accurate diagnosis:</strong> Place a single leaf on a clean background with adequate daylight. Ensure the leaf occupies most of the frame and lesions are sharp.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

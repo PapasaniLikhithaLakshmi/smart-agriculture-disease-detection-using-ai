@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Scan History – AgriDoctor AI{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-lg-5">
+    
+    <!-- Page Header & Filter -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <span class="badge bg-emerald-subtle text-emerald px-3 py-1 rounded-pill fw-bold mb-2">
+                <i class="bi bi-clock-history me-1"></i> Historical Archive
+            </span>
+            <h1 class="h2 fw-extrabold text-agro-dark mb-1">Crop Scan History</h1>
+            <p class="text-muted small mb-0">Browse, inspect, and manage all past AI disease diagnostic scans.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <input type="text" id="historySearch" class="form-control rounded-pill px-3" placeholder="Search crop or disease...">
+            <a href="{{ url_for('detect') }}" class="btn btn-emerald text-white px-3 py-2 rounded-pill fw-semibold text-nowrap">
+                <i class="bi bi-camera-fill me-1"></i> Scan Leaf
+            </a>
+        </div>
+    </div>
+
+    <!-- History Table Card -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="historyTable">
+                <thead class="table-light text-muted small">
+                    <tr>
+                        <th class="ps-4">Scan</th>
+                        <th>Photo</th>
+                        <th>Crop</th>
+                        <th>AI Prediction</th>
+                        <th>Confidence</th>
+                        <th>Status</th>
+                        <th>Date & Time</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="historyTableBody">
+                    {% if scans %}
+                        {% for scan in scans %}
+                        <tr id="scan-row-{{ scan.id }}" class="scan-record-row">
+                            <td class="ps-4 fw-bold text-muted">#{{ scan.id }}</td>
+                            <td>
+                                <div class="history-thumb-wrapper rounded-3 overflow-hidden border">
+                                    <img src="{{ url_for('static', filename=scan.image_path) }}" alt="Scan thumbnail" class="img-fluid object-fit-cover">
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-dark border crop-label">{{ scan.crop }}</span>
+                            </td>
+                            <td class="fw-semibold text-agro-dark prediction-label">
+                                {{ scan.prediction }}
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="small fw-bold">{{ "%.1f"|format(scan.confidence) }}%</span>
+                                    <div class="progress flex-grow-1" style="height: 6px; width: 55px;">
+                                        <div class="progress-bar {% if scan.confidence >= 80 %}bg-success{% elif scan.confidence >= 60 %}bg-warning{% else %}bg-secondary{% endif %}" role="progressbar" style="width: {{ scan.confidence }}%"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                {% if scan.status == 'healthy' %}
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill">Healthy</span>
+                                {% elif scan.status == 'possible_disease' %}
+                                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill">Possible Disease</span>
+                                {% else %}
+                                    <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle rounded-pill">Uncertain</span>
+                                {% endif %}
+                            </td>
+                            <td class="small text-muted">{{ scan.created_at }}</td>
+                            <td class="text-end pe-4">
+                                <div class="btn-group btn-group-sm">
+                                    <a href="{{ url_for('result', scan_id=scan.id) }}" class="btn btn-outline-primary rounded-pill px-3 me-1" title="View Full Report">
+                                        <i class="bi bi-eye-fill me-1"></i> View
+                                    </a>
+                                    <button type="button" class="btn btn-outline-danger rounded-pill px-2 delete-scan-btn" data-scan-id="{{ scan.id }}" title="Delete Record">
+                                        <i class="bi bi-trash3-fill"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr id="emptyHistoryRow">
+                            <td colspan="8" class="text-center py-5 text-muted">
+                                <i class="bi bi-folder-x fs-1 d-block mb-2 text-secondary"></i>
+                                <span class="fw-semibold d-block">No scans saved in the database yet.</span>
+                                <p class="small text-muted mb-3">When you analyze leaves, all scans and predictions will appear here.</p>
+                                <a href="{{ url_for('detect') }}" class="btn btn-emerald btn-sm text-white rounded-pill px-4 py-2">
+                                    <i class="bi bi-camera me-1"></i> Start First Scan
+                                </a>
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

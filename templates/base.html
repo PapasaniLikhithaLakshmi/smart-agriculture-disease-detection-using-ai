@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AgriDoctor AI – Smart Agriculture Disease Detection{% endblock %}</title>
+    
+    <!-- Meta tags for SEO and Mobile Web App -->
+    <meta name="description" content="AI-Powered Smart Agriculture Crop Disease Detection System using Deep Learning Convolutional Neural Networks.">
+    <meta name="theme-color" content="#2e7d32">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons & FontAwesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- Chart.js for Dashboard Visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    {% block head %}{% endblock %}
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+    <!-- Top Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-agro sticky-top shadow-sm py-2">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-white fs-4" href="{{ url_for('index') }}">
+                <span class="brand-icon-wrapper">
+                    <i class="fa-solid fa-leaf text-success-light"></i>
+                </span>
+                <span>AgriDoctor <span class="badge bg-emerald text-white fs-6 ms-1">AI</span></span>
+            </a>
+            
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarAgro" aria-controls="navbarAgro" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarAgro">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                    <li class="nav-item">
+                        <a class="nav-link px-3 {% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}">
+                            <i class="bi bi-house-door me-1"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 {% if request.endpoint == 'detect' %}active{% endif %}" href="{{ url_for('detect') }}">
+                            <i class="bi bi-camera me-1"></i> Detect Disease
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 {% if request.endpoint == 'diseases' %}active{% endif %}" href="{{ url_for('diseases') }}">
+                            <i class="bi bi-journal-medical me-1"></i> Crop Library
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">
+                            <i class="bi bi-bar-chart-line me-1"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 {% if request.endpoint == 'history' %}active{% endif %}" href="{{ url_for('history') }}">
+                            <i class="bi bi-clock-history me-1"></i> History
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 {% if request.endpoint == 'about' %}active{% endif %}" href="{{ url_for('about') }}">
+                            <i class="bi bi-info-circle me-1"></i> About
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-emerald btn-sm px-3 py-2 text-white shadow-sm fw-semibold rounded-pill d-inline-flex align-items-center gap-1" href="{{ url_for('detect') }}">
+                            <i class="bi bi-upload"></i> Scan Leaf
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages Container -->
+    <div class="container mt-3">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm rounded-3 d-flex align-items-center" role="alert">
+                        <i class="bi {% if category == 'success' %}bi-check-circle-fill{% elif category == 'danger' %}bi-exclamation-triangle-fill{% else %}bi-info-circle-fill{% endif %} me-2 fs-5"></i>
+                        <div>{{ message }}</div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Main Dynamic Content Block -->
+    <main class="flex-grow-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-agro-dark text-white-50 pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="d-flex align-items-center gap-2 mb-3 text-white fw-bold fs-5">
+                        <i class="fa-solid fa-leaf text-success-light"></i>
+                        <span>AgriDoctor AI</span>
+                    </div>
+                    <p class="small text-white-50">
+                        Smart Agriculture decision-support platform leveraging Convolutional Neural Networks (CNN) for early detection of crop diseases from leaf photographs.
+                    </p>
+                    <div class="d-flex gap-3 text-white-50 fs-5 mt-3">
+                        <a href="https://github.com" target="_blank" class="text-white-50 hover-white"><i class="bi bi-github"></i></a>
+                        <a href="#" class="text-white-50 hover-white"><i class="bi bi-mortarboard-fill"></i></a>
+                        <a href="#" class="text-white-50 hover-white"><i class="bi bi-globe"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6 class="text-white fw-semibold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="{{ url_for('index') }}" class="text-white-50 text-decoration-none hover-white">Home</a></li>
+                        <li><a href="{{ url_for('detect') }}" class="text-white-50 text-decoration-none hover-white">Analyze Leaf</a></li>
+                        <li><a href="{{ url_for('diseases') }}" class="text-white-50 text-decoration-none hover-white">Disease Library</a></li>
+                        <li><a href="{{ url_for('dashboard') }}" class="text-white-50 text-decoration-none hover-white">Farm Dashboard</a></li>
+                        <li><a href="{{ url_for('history') }}" class="text-white-50 text-decoration-none hover-white">Scan Records</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 col-6">
+                    <h6 class="text-white fw-semibold mb-3">Core Technology</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2 text-white-50">
+                        <li><i class="bi bi-cpu me-1 text-emerald"></i> PyTorch CNN Model</li>
+                        <li><i class="bi bi-server me-1 text-emerald"></i> Python Flask Server</li>
+                        <li><i class="bi bi-database me-1 text-emerald"></i> SQLite Storage</li>
+                        <li><i class="bi bi-palette me-1 text-emerald"></i> Bootstrap 5 & Chart.js</li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-white fw-semibold mb-3">Safety Notice</h6>
+                    <div class="p-3 bg-dark-agro-card rounded-3 border border-success-subtle small text-white-50">
+                        <i class="bi bi-shield-check text-success-light me-1"></i>
+                        <span>This AI system assists farm management and early scouting. Always confirm critical crop health decisions with a certified agricultural officer.</span>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="border-secondary my-4">
+            
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start small text-white-50">
+                    &copy; 2026 AgriDoctor AI. Final-Year Academic & Demonstration Project.
+                </div>
+                <div class="col-md-6 text-center text-md-end small text-white-50 mt-2 mt-md-0">
+                    <span>Designed for Farmers & Agronomists</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

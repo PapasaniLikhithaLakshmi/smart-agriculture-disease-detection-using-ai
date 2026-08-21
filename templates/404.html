@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found – AgriDoctor AI{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <div class="max-w-600 mx-auto py-5">
+        <div class="display-1 fw-extrabold text-agro-dark mb-2">404</div>
+        <div class="fs-1 text-emerald mb-3"><i class="bi bi-tree"></i></div>
+        <h3 class="fw-bold text-agro-dark mb-2">Leaf Not Found</h3>
+        <p class="text-muted mb-4">
+            {{ error_msg|default("The requested page or scan record could not be found or may have been moved.") }}
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{{ url_for('index') }}" class="btn btn-agro text-white px-4 py-2 rounded-pill fw-semibold">
+                <i class="bi bi-house-door me-1"></i> Return Home
+            </a>
+            <a href="{{ url_for('detect') }}" class="btn btn-emerald text-white px-4 py-2 rounded-pill fw-semibold">
+                <i class="bi bi-camera me-1"></i> Scan Leaf
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

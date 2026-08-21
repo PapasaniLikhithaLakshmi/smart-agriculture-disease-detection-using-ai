@@ -1,0 +1,318 @@
+/* ==========================================================================
+   AgriDoctor AI – Stylesheet
+   Modern Smart Agriculture + AI Theme
+   ========================================================================== */
+
+:root {
+    --agro-dark: #081c15;
+    --agro-deep-green: #1b4332;
+    --agro-primary: #2d6a4f;
+    --agro-emerald: #40916c;
+    --agro-light-emerald: #52b788;
+    --agro-mint: #74c69d;
+    --agro-lightest: #eaf7ed;
+    --agro-card-bg: #ffffff;
+    --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+body {
+    font-family: var(--font-main);
+    color: #2b2d42;
+    background-color: #f7f9f7;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   Color Utility Classes
+   ========================================================================== */
+.bg-agro {
+    background-color: var(--agro-deep-green) !important;
+}
+
+.bg-agro-dark {
+    background-color: var(--agro-dark) !important;
+}
+
+.bg-emerald {
+    background-color: var(--agro-emerald) !important;
+}
+
+.bg-emerald-subtle {
+    background-color: #d8f3dc !important;
+}
+
+.text-emerald {
+    color: var(--agro-emerald) !important;
+}
+
+.text-agro-dark {
+    color: var(--agro-dark) !important;
+}
+
+.text-success-light {
+    color: #74c69d !important;
+}
+
+.bg-agro-lightest {
+    background-color: var(--agro-lightest) !important;
+}
+
+.bg-dark-agro-card {
+    background-color: #112d23 !important;
+}
+
+.text-gradient-agro {
+    background: linear-gradient(135deg, #74c69d 0%, #b7e4c7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.bg-agro-gradient {
+    background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%) !important;
+}
+
+.btn-agro {
+    background-color: var(--agro-deep-green);
+    color: #ffffff;
+    border: none;
+}
+.btn-agro:hover {
+    background-color: var(--agro-dark);
+    color: #ffffff;
+}
+
+.btn-emerald {
+    background-color: var(--agro-emerald);
+    color: #ffffff;
+    border: none;
+}
+.btn-emerald:hover {
+    background-color: var(--agro-primary);
+    color: #ffffff;
+}
+
+.btn-agro-gradient {
+    background: linear-gradient(135deg, #2d6a4f 0%, #40916c 100%);
+    border: none;
+    color: #ffffff;
+    transition: all 0.3s ease;
+}
+.btn-agro-gradient:hover {
+    background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(45, 106, 79, 0.3);
+}
+
+.btn-outline-agro {
+    border: 2px solid var(--agro-emerald);
+    color: var(--agro-emerald);
+    background: transparent;
+}
+.btn-outline-agro:hover {
+    background-color: var(--agro-emerald);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+.brand-icon-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+}
+
+.navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.hover-white:hover {
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.hero-section {
+    background: linear-gradient(135deg, #081c15 0%, #1b4332 60%, #2d6a4f 100%);
+    min-height: 480px;
+}
+
+.hero-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.7;
+}
+
+.backdrop-blur {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.hover-scale {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-scale:hover {
+    transform: translateY(-3px);
+}
+
+/* Laser Scan Animation for Hero Mockup */
+.hero-scan-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.scan-laser-line {
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #74c69d, #52b788, transparent);
+    box-shadow: 0 0 10px #74c69d;
+    animation: scanAnim 3s infinite ease-in-out;
+}
+
+@keyframes scanAnim {
+    0% { top: 0%; opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+/* ==========================================================================
+   Feature Cards & Elevate
+   ========================================================================== */
+.hover-elevate {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.hover-elevate:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08) !important;
+}
+
+.step-number {
+    width: 48px;
+    height: 48px;
+    background: var(--agro-emerald);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(64, 145, 108, 0.3);
+}
+
+/* ==========================================================================
+   Upload Dropzone
+   ========================================================================== */
+.upload-dropzone {
+    background-color: #fafdfa;
+    border: 2px dashed #b7e4c7;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.upload-dropzone.drag-over {
+    background-color: #d8f3dc;
+    border-color: var(--agro-emerald);
+    transform: scale(1.01);
+}
+
+.upload-icon-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-thumbnail-wrapper {
+    width: 90px;
+    height: 90px;
+}
+
+.preview-thumbnail-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.history-thumb-wrapper {
+    width: 50px;
+    height: 50px;
+}
+
+.history-thumb-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.result-image-container {
+    max-height: 380px;
+    background-color: #f1f1f1;
+}
+
+.result-main-image {
+    max-height: 360px;
+    object-fit: contain;
+}
+
+/* ==========================================================================
+   Dashboard & Charts
+   ========================================================================== */
+.stat-card {
+    transition: transform 0.2s ease;
+}
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.stat-icon-wrapper {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+.max-w-400 { max-width: 400px; }
+.max-w-600 { max-width: 600px; }
+.max-w-700 { max-width: 700px; }
+.cursor-pointer { cursor: pointer; }
+.very-small { font-size: 0.8rem; }
+.tracking-wider { letter-spacing: 0.05em; }
+.fw-extrabold { font-weight: 800; }

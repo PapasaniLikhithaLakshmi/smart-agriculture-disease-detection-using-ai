@@ -1,0 +1,14 @@
+{
+    "model_type": "CNN",
+    "framework": "PyTorch",
+    "input_shape": [
+        3,
+        224,
+        224
+    ],
+    "classes": [
+        "Diseased",
+        "Healthy"
+    ],
+    "best_validation_accuracy": 100.0
+}

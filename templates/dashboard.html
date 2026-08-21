@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}Farm Health Dashboard – AgriDoctor AI{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-lg-5">
+    
+    <!-- Dashboard Header -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <span class="badge bg-emerald-subtle text-emerald px-3 py-1 rounded-pill fw-bold mb-2">
+                <i class="bi bi-speedometer2 me-1"></i> Real-time Telemetry
+            </span>
+            <h1 class="h2 fw-extrabold text-agro-dark mb-1">Farm Health Dashboard</h1>
+            <p class="text-muted small mb-0">Live aggregated statistics from your crop scouting and disease detection scans.</p>
+        </div>
+        <div>
+            <a href="{{ url_for('detect') }}" class="btn btn-emerald text-white px-4 py-2 rounded-pill fw-bold shadow-sm d-inline-flex align-items-center gap-2">
+                <i class="bi bi-camera-fill"></i> New Leaf Scan
+            </a>
+        </div>
+    </div>
+
+    <!-- 4 Key Stat Summary Cards -->
+    <div class="row g-3 mb-4">
+        <!-- Stat 1: Total Scans -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white stat-card h-100">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-muted small fw-semibold d-block mb-1">Total Scans</span>
+                        <h2 class="fw-extrabold text-agro-dark mb-0" id="statTotalScans">{{ stats.total_scans }}</h2>
+                    </div>
+                    <div class="stat-icon-wrapper bg-agro-lightest text-emerald rounded-circle p-3">
+                        <i class="bi bi-images fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stat 2: Healthy Leaves -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white stat-card h-100">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-muted small fw-semibold d-block mb-1">Healthy Scans</span>
+                        <h2 class="fw-extrabold text-success mb-0" id="statHealthyScans">{{ stats.healthy_scans }}</h2>
+                    </div>
+                    <div class="stat-icon-wrapper bg-success-subtle text-success rounded-circle p-3">
+                        <i class="bi bi-patch-check-fill fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stat 3: Possible Disease Scans -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white stat-card h-100">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-muted small fw-semibold d-block mb-1">Possible Disease</span>
+                        <h2 class="fw-extrabold text-danger mb-0" id="statDiseasedScans">{{ stats.diseased_scans }}</h2>
+                    </div>
+                    <div class="stat-icon-wrapper bg-danger-subtle text-danger rounded-circle p-3">
+                        <i class="bi bi-exclamation-triangle-fill fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stat 4: Most Scanned Crop -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white stat-card h-100">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-muted small fw-semibold d-block mb-1">Top Crop</span>
+                        <h2 class="fw-extrabold text-primary mb-0 text-truncate" id="statMostScannedCrop">{{ stats.most_scanned_crop }}</h2>
+                    </div>
+                    <div class="stat-icon-wrapper bg-primary-subtle text-primary rounded-circle p-3">
+                        <i class="bi bi-tree-fill fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row g-4 mb-4">
+        
+        <!-- Chart 1: Healthy vs Diseased Doughnut Chart -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold text-agro-dark mb-0">Crop Health Ratio</h5>
+                    <span class="badge bg-light text-muted border">Health Overview</span>
+                </div>
+                <div class="chart-container position-relative d-flex align-items-center justify-content-center" style="min-height: 250px;">
+                    {% if stats.total_scans > 0 %}
+                    <canvas id="healthRatioChart"></canvas>
+                    {% else %}
+                    <div class="text-center text-muted p-4">
+                        <i class="bi bi-pie-chart fs-1 d-block mb-2 text-secondary"></i>
+                        <span class="small">No scan data yet. Scan a leaf to generate charts.</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart 2: Disease Distribution Bar Chart -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold text-agro-dark mb-0">Disease Breakdown</h5>
+                    <span class="badge bg-light text-muted border">Class Frequency</span>
+                </div>
+                <div class="chart-container position-relative d-flex align-items-center justify-content-center" style="min-height: 250px;">
+                    {% if stats.total_scans > 0 %}
+                    <canvas id="diseaseDistributionChart"></canvas>
+                    {% else %}
+                    <div class="text-center text-muted p-4">
+                        <i class="bi bi-bar-chart fs-1 d-block mb-2 text-secondary"></i>
+                        <span class="small">No scan data available yet.</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart 3: Scan Activity Line Chart -->
+        <div class="col-lg-4 col-md-12">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold text-agro-dark mb-0">Scouting Activity</h5>
+                    <span class="badge bg-light text-muted border">Timeline</span>
+                </div>
+                <div class="chart-container position-relative d-flex align-items-center justify-content-center" style="min-height: 250px;">
+                    {% if stats.total_scans > 0 %}
+                    <canvas id="activityTimelineChart"></canvas>
+                    {% else %}
+                    <div class="text-center text-muted p-4">
+                        <i class="bi bi-graph-up fs-1 d-block mb-2 text-secondary"></i>
+                        <span class="small">No activity timeline recorded yet.</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Recent Scans Table -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+        <div class="card-header bg-white p-4 border-bottom d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="fw-bold text-agro-dark mb-1">Recent Leaf Scans</h5>
+                <p class="text-muted small mb-0">Latest records processed through the AI inference pipeline.</p>
+            </div>
+            <a href="{{ url_for('history') }}" class="btn btn-outline-agro btn-sm px-3 rounded-pill">
+                View All History <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light text-muted small">
+                    <tr>
+                        <th class="ps-4">Scan ID</th>
+                        <th>Date & Time</th>
+                        <th>Crop</th>
+                        <th>AI Prediction</th>
+                        <th>Confidence</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if stats.recent_scans %}
+                        {% for scan in stats.recent_scans %}
+                        <tr>
+                            <td class="ps-4 fw-bold text-muted">#{{ scan.id }}</td>
+                            <td class="small">{{ scan.created_at }}</td>
+                            <td><span class="badge bg-light text-dark border">{{ scan.crop }}</span></td>
+                            <td class="fw-semibold text-agro-dark">{{ scan.prediction }}</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="small fw-bold">{{ "%.1f"|format(scan.confidence) }}%</span>
+                                    <div class="progress flex-grow-1" style="height: 6px; width: 60px;">
+                                        <div class="progress-bar {% if scan.confidence >= 80 %}bg-success{% elif scan.confidence >= 60 %}bg-warning{% else %}bg-secondary{% endif %}" role="progressbar" style="width: {{ scan.confidence }}%"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                {% if scan.status == 'healthy' %}
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill">Healthy</span>
+                                {% elif scan.status == 'possible_disease' %}
+                                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill">Possible Disease</span>
+                                {% else %}
+                                    <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle rounded-pill">Uncertain</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-end pe-4">
+                                <a href="{{ url_for('result', scan_id=scan.id) }}" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                                    <i class="bi bi-eye me-1"></i> View
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center py-5 text-muted">
+                                <i class="bi bi-inbox fs-2 d-block mb-2 text-secondary"></i>
+                                <span class="d-block fw-semibold">No scans recorded yet.</span>
+                                <a href="{{ url_for('detect') }}" class="btn btn-emerald btn-sm text-white rounded-pill px-3 mt-2">
+                                    Perform Your First Scan
+                                </a>
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Embed stats directly for fast render without extra network roundtrip
+    window.DASHBOARD_DATA = {
+        healthy: {{ stats.healthy_scans|default(0) }},
+        diseased: {{ stats.diseased_scans|default(0) }},
+        uncertain: {{ stats.uncertain_scans|default(0) }},
+        distribution: {{ stats.disease_distribution|tojson }},
+        activityDates: {{ stats.activity_dates|tojson }},
+        activityCounts: {{ stats.activity_counts|tojson }}
+    };
+</script>
+{% endblock %}

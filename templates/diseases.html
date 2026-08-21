@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Crop & Disease Library – AgriDoctor AI{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-lg-5">
+    
+    <!-- Header Section -->
+    <div class="text-center max-w-700 mx-auto mb-5">
+        <span class="badge bg-emerald-subtle text-emerald px-3 py-2 rounded-pill fw-bold mb-2">
+            <i class="bi bi-journal-medical me-1"></i> Agricultural Knowledge Base
+        </span>
+        <h1 class="display-6 fw-extrabold text-agro-dark">Crop & Disease Library</h1>
+        <p class="text-muted">
+            Explore detailed reference profiles for supported crop diseases, visual symptom patterns, and safe field hygiene management practices.
+        </p>
+    </div>
+
+    <!-- Disease Cards Grid -->
+    <div class="row g-4">
+        {% for item in diseases %}
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100 bg-white overflow-hidden hover-elevate">
+                <div class="card-header p-4 {% if item.status == 'healthy' %}bg-success text-white{% elif 'danger' in item.badge_class %}bg-danger text-white{% else %}bg-agro text-white{% endif %}">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="badge bg-white bg-opacity-25 text-white rounded-pill small">
+                            <i class="bi bi-tree me-1"></i> {{ item.crop }}
+                        </span>
+                        <span class="badge bg-white text-dark fw-bold rounded-pill small">
+                            {{ item.status_display }}
+                        </span>
+                    </div>
+                    <h4 class="fw-bold mb-0 text-white mt-2">{{ item.title }}</h4>
+                </div>
+
+                <div class="card-body p-4">
+                    <!-- Overview Summary -->
+                    <p class="text-muted small mb-4">
+                        {{ item.summary }}
+                    </p>
+
+                    <!-- Visible Symptoms -->
+                    <div class="mb-4">
+                        <h6 class="fw-bold text-agro-dark d-flex align-items-center gap-2 mb-2">
+                            <i class="bi bi-eye-fill text-warning"></i> Visible Symptoms
+                        </h6>
+                        <ul class="list-unstyled mb-0 d-flex flex-column gap-1">
+                            {% for symptom in item.symptoms %}
+                            <li class="d-flex align-items-start gap-2 small text-muted">
+                                <i class="bi bi-dot text-emerald fs-5 flex-shrink-0"></i>
+                                <span>{{ symptom }}</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <!-- Safe Next Steps & Field Management -->
+                    <div class="mb-4">
+                        <h6 class="fw-bold text-agro-dark d-flex align-items-center gap-2 mb-2">
+                            <i class="bi bi-tools text-primary"></i> Safe Cultural Management
+                        </h6>
+                        <ul class="list-unstyled mb-0 d-flex flex-column gap-1">
+                            {% for step in item.next_steps %}
+                            <li class="d-flex align-items-start gap-2 small text-muted">
+                                <i class="bi bi-check-circle-fill text-success-light fs-6 flex-shrink-0 mt-1"></i>
+                                <span>{{ step }}</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <!-- Preventive Guidelines -->
+                    <div>
+                        <h6 class="fw-bold text-agro-dark d-flex align-items-center gap-2 mb-2">
+                            <i class="bi bi-shield-check text-emerald"></i> Preventive Practices
+                        </h6>
+                        <ul class="list-unstyled mb-0 d-flex flex-column gap-1">
+                            {% for prev in item.prevention %}
+                            <li class="d-flex align-items-start gap-2 small text-muted">
+                                <i class="bi bi-shield-fill text-emerald fs-6 flex-shrink-0 mt-1"></i>
+                                <span>{{ prev }}</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                </div>
+
+                <div class="card-footer bg-light p-3 border-top d-flex justify-content-between align-items-center">
+                    <span class="small text-muted"><i class="bi bi-info-circle me-1"></i> Decision Support Only</span>
+                    <a href="{{ url_for('detect') }}" class="btn btn-outline-agro btn-sm rounded-pill px-3">
+                        <i class="bi bi-camera me-1"></i> Test Leaf Photo
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}
